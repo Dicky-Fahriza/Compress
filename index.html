@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompres Foto 200KB Online Gratis - Nada</title>
+<meta name="description" content="Kompres foto online gratis jadi di bawah 200 KB, 100 KB, atau ukuran pilihanmu. Bisa banyak foto sekaligus, tanpa upload ke server, langsung di browser.">
+<meta name="keywords" content="kompres foto, compress foto, kompres foto 200kb, kecilkan ukuran foto, perkecil foto online">
+<meta name="theme-color" content="#f3f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1210" media="(prefers-color-scheme: dark)">
+
+<!-- GANTI "https://GANTI-DOMAIN.netlify.app" dengan alamat situsmu agar pratinjau di WhatsApp/sosmed muncul -->
+<link rel="canonical" href="https://GANTI-DOMAIN.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kompres Foto Nada - Perkecil Foto Jadi di Bawah 200 KB">
+<meta property="og:description" content="Gratis, bisa banyak foto sekaligus, dan fotomu tidak diunggah ke server.">
+<meta property="og:image" content="https://GANTI-DOMAIN.netlify.app/og-image.png">
+<meta property="og:url" content="https://GANTI-DOMAIN.netlify.app/">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Bagaimana cara kompres foto jadi di bawah 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Pilih atau seret foto, atur ukuran maksimal ke 200 KB, lalu klik Kompres. Aplikasi mencari kualitas tertinggi yang masih muat di bawah batas itu."}},
+{"@type":"Question","name":"Apakah foto saya diunggah ke server?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Semua proses berjalan di browser perangkatmu, jadi fotomu tidak dikirim ke mana pun."}},
+{"@type":"Question","name":"Bisa kompres banyak foto sekaligus?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Pilih beberapa foto sekaligus, lalu unduh semua hasilnya dalam satu file ZIP."}},
+{"@type":"Question","name":"Format apa yang didukung?","acceptedAnswer":{"@type":"Answer","text":"Input berupa foto yang bisa dibuka browser, misalnya JPG, PNG, dan WebP. Hasil bisa disimpan sebagai JPEG, WebP, atau PNG."}}
+]}
+</script>
+
+<!-- Statistik pengunjung (opsional): daftar di plausible.io, lalu hapus tanda komentar dan isi domain
+<script defer data-domain="DOMAINMU.netlify.app" src="https://plausible.io/js/script.js"></script>
+-->
+
+<style>
+  /* Palet: Hijau Emerald. Satu warna utama + versi pucatnya + netral kehijauan.
+     Mode gelap default, terang via prefers-color-scheme. */
+  :root{
+    --bg:#0b1210; --card:#121b17; --border:#22302a; --line:#2f5543;
+    --text:#ecf5f0; --muted:#9db0a6; --soft:#16221d; --field:#0f1714;
+    --ink:#10b981; --ink-text:#04140d;
+    --accent:#10b981; --accent-text:#04140d; --accent-soft:rgba(16,185,129,.12); --accent-line:rgba(16,185,129,.35);
+    --ok:#34d399; --warn:#f59e0b; --err:#f87171;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f3f7f4; --card:#ffffff; --border:#dce8e0; --line:#a7d7bd;
+      --text:#0f1f17; --muted:#5b6b62; --soft:#f1f8f4; --field:#ffffff;
+      --ink:#047857; --ink-text:#ffffff;
+      --accent:#047857; --accent-text:#ffffff; --accent-soft:rgba(4,120,87,.07); --accent-line:rgba(4,120,87,.25);
+      --ok:#047857; --err:#dc2626;
+      --shadow:0 1px 2px rgba(15,31,23,.04), 0 8px 24px rgba(15,31,23,.05)}
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; padding:24px 16px 48px;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text);
+    background:var(--bg);
+  }
+  .wrap{max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:20px}
+  /* Layar lebar: alat di kiri, panduan + FAQ di kanan */
+  @media (min-width:1024px){
+    body{padding-top:40px}
+    .wrap{max-width:1200px; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start; gap:24px}
+    .wrap > main{grid-column:1; grid-row:1 / span 3}
+    .wrap > section{grid-column:2}
+    .wrap > footer{grid-column:1 / -1}
+  }
+  .card{
+    padding:28px; border-radius:24px;
+    background:var(--card); border:1px solid var(--border);
+    box-shadow:var(--shadow);
+  }
+  header{display:flex; align-items:center; gap:12px; margin-bottom:20px}
+  .logo{width:42px;height:42px;border-radius:12px;display:block}
+  h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+  h2{font-size:1.1rem;margin:0 0 12px}
+  header p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+  .grow{flex:1}
+  .install{display:none; padding:7px 12px; border-radius:10px; border:1px solid var(--border); background:none; color:var(--text); cursor:pointer; font-size:.8rem}
+
+  .drop{
+    border:2px dashed var(--line); border-radius:20px; padding:44px 16px; text-align:center;
+    cursor:pointer; transition:.2s; color:var(--muted); background:var(--soft); font-size:1.02rem;
+  }
+  .drop:hover,.drop:focus-visible,.drop.over{border-color:var(--accent); background:var(--accent-soft); color:var(--text); outline:none}
+  .drop.over{transform:scale(1.01)}
+  .drop .ico{width:64px; height:64px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center;
+    background:var(--accent); color:var(--accent-text)}
+  .drop .ico svg{stroke:currentColor}
+  .drop .ico svg{width:30px; height:30px}
+  .drop b{color:var(--text)}
+  .drop small{display:block; margin-top:6px; font-size:.82rem}
+  .trust{display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:12px 14px; border-radius:14px;
+    font-size:.9rem; line-height:1.4; color:var(--text); background:var(--accent-soft); border:1px solid var(--accent-line)}
+  .trust b{color:var(--ok)}
+  .trust svg{width:20px; height:20px; flex:none; color:var(--ok)}
+
+  .opts{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}}
+  .opt label{display:block; font-weight:600; font-size:.8rem; margin-bottom:6px; color:var(--muted)}
+  .field{display:flex; align-items:center; gap:8px; background:var(--field); border:1px solid var(--border); transition:border-color .15s;
+    border-radius:12px; padding:0 12px; height:44px}
+  .field input,.field select{flex:1; min-width:0; background:none; border:0; color:var(--text); font-size:.95rem; outline:none; height:100%; font-family:inherit}
+  .field select option{color:#111}
+  .field span{color:var(--muted); font-size:.9rem}
+  .field:hover{border-color:var(--line)}
+  .field:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .chips{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .chip{padding:8px 16px; min-height:36px; border-radius:999px; border:1px solid var(--border); background:none; color:var(--muted);
+    font-size:.85rem; cursor:pointer; transition:.15s; font-family:inherit}
+  .chip:hover{color:var(--text); border-color:var(--accent)}
+  .chip.active{background:var(--ink); border-color:var(--ink); color:var(--ink-text); font-weight:600}
+
+  .btn{
+    width:100%; padding:14px; border:0; border-radius:14px; color:var(--ink-text); font-size:1rem; font-weight:600;
+    cursor:pointer; background:var(--ink);
+    transition:transform .15s, opacity .15s;
+    text-align:center; text-decoration:none; display:block; font-family:inherit;
+  }
+  .btn:hover:not(:disabled){transform:translateY(-1px); opacity:.9}
+  .btn:focus-visible,.chip:focus-visible,.ab:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .btn:disabled{opacity:.6; cursor:progress}
+  .btn.ok{background:var(--accent); color:var(--accent-text)}
+  .btn.ghost{background:none; border:1px solid var(--border); box-shadow:none; color:var(--text); font-weight:500}
+  #go{margin-top:22px}
+
+  #list{margin-top:20px; display:flex; flex-direction:column; gap:10px}
+  .item{display:grid; grid-template-columns:56px 1fr auto; gap:12px; align-items:center; padding:10px;
+    border-radius:16px; background:var(--soft); border:1px solid var(--border); position:relative; animation:in .3s ease}
+  @keyframes in{from{opacity:0; transform:translateY(6px)}}
+  .th{width:56px; height:56px; object-fit:cover; border-radius:10px; background:var(--soft)}
+  .info{min-width:0}
+  .nm{font-weight:600; font-size:.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mt{font-size:.8rem; color:var(--muted); margin-top:3px}
+  .mt .good{color:var(--ok); font-weight:600}
+  .mt .bad{color:var(--warn); font-weight:600}
+  .mt .fail{color:var(--err); font-weight:600}
+  .acts{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+  .ab{padding:7px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text);
+    font-size:.78rem; cursor:pointer; text-decoration:none; font-family:inherit; white-space:nowrap}
+  .ab:hover{border-color:var(--accent)}
+  .ab.main{background:var(--accent); border:0; color:var(--accent-text); font-weight:600}
+  .x{position:absolute; top:-8px; right:-8px; width:24px; height:24px; border-radius:50%; border:1px solid var(--border);
+    background:var(--bg); color:var(--muted); cursor:pointer; font-size:.7rem; line-height:1}
+  .x:hover{color:var(--err)}
+  @media(max-width:560px){
+    .item{grid-template-columns:56px 1fr}
+    .acts{grid-column:1/-1; justify-content:flex-start}
+  }
+
+  #bulk{margin-top:16px; display:none; gap:10px; flex-direction:column}
+  #bulk .sum{font-size:.85rem; color:var(--muted); text-align:center}
+  #bulk .row2{display:flex; gap:10px}
+  #bulk .row2 .btn{flex:1}
+  #bulk .row2 .btn.ghost{flex:0 0 auto; width:auto; padding:14px 18px}
+
+  dialog{border:1px solid var(--border); border-radius:20px; padding:18px; width:min(92vw,720px); background:var(--bg); color:var(--text)}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  .cmpbox{position:relative; border-radius:12px; overflow:hidden; background:#000; user-select:none; line-height:0}
+  .cmpbox img{width:100%; max-height:70vh; object-fit:contain; display:block}
+  .cmpbox .top{position:absolute; inset:0; clip-path:inset(0 50% 0 0)}
+  .cmpbox .bar{position:absolute; top:0; bottom:0; width:2px; background:#fff; left:50%; pointer-events:none; box-shadow:0 0 6px #0008}
+  .cmpbox input[type=range]{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0}
+  .tag{position:absolute; top:10px; padding:3px 10px; border-radius:999px; background:rgba(0,0,0,.6); color:#fff; font-size:.72rem; line-height:1.4}
+  .tag.l{left:10px} .tag.r{right:10px}
+  .dhead{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:.9rem}
+  .dhead button{background:none; border:0; color:var(--muted); font-size:1.2rem; cursor:pointer}
+
+  .quota{margin-top:10px; text-align:center; font-size:.85rem; color:var(--muted)}
+  .quota b{color:var(--text)}
+  .quota.pro{color:var(--ok)} .quota.pro b{color:var(--ok)}
+  .quota button{margin-left:6px; padding:4px 10px; border-radius:999px; border:0; background:var(--accent); color:var(--accent-text);
+    font:inherit; font-weight:600; cursor:pointer}
+  #pay{width:min(92vw,400px)}
+  .paybox{text-align:center}
+  .paybox h2{margin:4px 0 6px}
+  .paybox p{margin:0 0 12px; color:var(--muted); font-size:.92rem}
+  /* Potong tampilan ke area nomor + QR saja (gambar asli 992x1209) */
+  .qrwrap{width:100%; max-width:260px; aspect-ratio:532/620; overflow:hidden; border-radius:12px; background:#fff; margin:0 auto 8px}
+  .qrwrap img{display:block; width:186.5%; height:auto; margin:-28.2% 0 0 -43.2%}
+  .savqr{display:inline-block; margin-bottom:12px; font-size:.85rem; font-weight:600; color:var(--accent); text-decoration:none}
+  .savqr:hover{text-decoration:underline}
+  .paybox ol{text-align:left; margin:0 0 14px; font-size:.85rem}
+  .paybox .btn + .btn{margin-top:8px}
+  #toast{position:fixed; bottom:24px; left:50%; transform:translate(-50%,20px); background:#111; color:#fff; padding:10px 18px;
+    border-radius:999px; font-size:.85rem; opacity:0; pointer-events:none; transition:.25s; z-index:10}
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+
+  details{border-top:1px solid var(--border); padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer; font-weight:600; font-size:.95rem}
+  details p{margin:8px 0 0; color:var(--muted); font-size:.9rem; line-height:1.6}
+  ol{color:var(--muted); font-size:.9rem; line-height:1.8; padding-left:20px; margin:0}
+  footer{text-align:center; font-size:.75rem; color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card">
+  <header>
+    <img class="logo" src="favicon.svg" alt="" width="42" height="42">
+    <div class="grow">
+      <h1>Kompres Foto Nada</h1>
+      <p>Kompres foto online gratis, di bawah 200 KB</p>
+    </div>
+    <button class="install" id="install">Pasang</button>
+  </header>
+
+  <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>Fotomu tidak diunggah ke server.</b> Semua diproses langsung di perangkatmu.</span></div>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Pilih foto">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6.5 9.5 12 4l5.5 5.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+    <div><b>Klik</b>, seret, atau tempel (Ctrl+V) foto di sini</div>
+    <small>Bisa banyak foto sekaligus</small>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+
+  <div class="opts">
+    <div class="opt">
+      <label for="target">Ukuran maksimal</label>
+      <div class="field"><input type="number" id="target" value="200" min="10" max="5000"><span>KB</span></div>
+    </div>
+    <div class="opt">
+      <label for="fmt">Format hasil</label>
+      <div class="field">
+        <select id="fmt">
+          <option value="image/jpeg">JPEG (paling umum)</option>
+          <option value="image/webp">WebP (lebih kecil)</option>
+          <option value="image/png">PNG (tanpa blur)</option>
+        </select>
+      </div>
+    </div>
+    <div class="opt">
+      <label for="dim">Resolusi maksimal</label>
+      <div class="field">
+        <select id="dim">
+          <option value="0">Asli</option>
+          <option value="2560">2560 px</option>
+          <option value="1920">1920 px</option>
+          <option value="1280">1280 px</option>
+          <option value="1024">1024 px</option>
+          <option value="800">800 px</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="chips">
+    <button class="chip" data-kb="50">50 KB</button>
+    <button class="chip" data-kb="100">100 KB</button>
+    <button class="chip" data-kb="200">200 KB</button>
+    <button class="chip" data-kb="500">500 KB</button>
+    <button class="chip" data-kb="1000">1 MB</button>
+  </div>
+
+  <div id="list"></div>
+
+  <button class="btn" id="go">Pilih foto dulu</button>
+  <div class="quota" id="quota" aria-live="polite"></div>
+
+  <div id="bulk">
+    <div class="sum" id="sum"></div>
+    <div class="row2">
+      <button class="btn ok" id="zip">⬇ Download semua (ZIP)</button>
+      <button class="btn ghost" id="clear">Kosongkan</button>
+    </div>
+  </div>
+</main>
+
+<section class="card" aria-labelledby="how">
+  <h2 id="how">Cara kompres foto jadi 200 KB</h2>
+  <ol>
+    <li>Pilih, seret, atau tempel satu atau beberapa foto.</li>
+    <li>Atur ukuran maksimal, misalnya 200 KB. Format dan resolusi bisa disesuaikan.</li>
+    <li>Klik <b>Kompres</b>, lalu download hasilnya, atau semua sekaligus dalam ZIP.</li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="faq">
+  <h2 id="faq">Pertanyaan yang sering diajukan</h2>
+  <details>
+    <summary>Bagaimana cara kompres foto jadi di bawah 200 KB?</summary>
+    <p>Pilih foto, atur ukuran maksimal ke 200 KB, lalu klik Kompres. Aplikasi mencari kualitas tertinggi yang masih muat di bawah batas itu. Kalau belum cukup, resolusi foto dikecilkan bertahap.</p>
+  </details>
+  <details>
+    <summary>Apakah foto saya diunggah ke server?</summary>
+    <p>Tidak. Semua proses berjalan di browser perangkatmu, jadi fotomu tidak dikirim ke mana pun.</p>
+  </details>
+  <details>
+    <summary>Bisa kompres banyak foto sekaligus?</summary>
+    <p>Bisa. Pilih beberapa foto sekaligus, lalu unduh semua hasilnya dalam satu file ZIP.</p>
+  </details>
+  <details>
+    <summary>Format apa yang didukung?</summary>
+    <p>Input berupa foto yang bisa dibuka browser, misalnya JPG, PNG, dan WebP. Hasil bisa disimpan sebagai JPEG, WebP, atau PNG. Foto HEIC dari iPhone belum didukung di semua browser.</p>
+  </details>
+  <details>
+    <summary>Untuk pendaftaran online yang membatasi ukuran file, bagaimana?</summary>
+    <p>Banyak portal pendaftaran (sekolah, kerja, administrasi) membatasi ukuran file unggahan. Cek batas yang diminta portalnya, lalu atur angkanya di kolom Ukuran maksimal.</p>
+  </details>
+</section>
+
+<footer>Foto diproses di perangkatmu dan tidak diunggah ke server.</footer>
+</div>
+
+<dialog id="cmp">
+  <div class="dhead"><span id="cmpTitle"></span><button id="cmpClose" aria-label="Tutup">✕</button></div>
+  <div class="cmpbox" id="cmpBox">
+    <img id="cmpAfter" alt="Sesudah">
+    <div class="top" id="cmpTop"><img id="cmpBefore" alt="Sebelum"></div>
+    <div class="bar" id="cmpBar"></div>
+    <span class="tag l">Sebelum</span><span class="tag r">Sesudah</span>
+    <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Geser untuk membandingkan">
+  </div>
+</dialog>
+<dialog id="pay" aria-labelledby="payTitle">
+  <div class="paybox">
+    <h2 id="payTitle">Gratis 3x sudah habis</h2>
+    <p>Bayar <b>Rp1.000</b> untuk kompres tanpa batas selama <b>24 jam</b>.</p>
+    <div class="qrwrap"><img data-src="qr-dana.png" alt="QR DANA untuk pembayaran" width="992" height="1209"></div>
+    <a class="savqr" href="qr-dana.png" download="qr-dana-kompres-foto-nada.png">Simpan QR ke galeri</a>
+    <ol>
+      <li>Buka aplikasi <b>DANA</b>, pilih <b>Scan</b>.</li>
+      <li>Scan QR di atas. Kalau membuka dari HP, simpan QR lalu pilih dari galeri di menu Scan.</li>
+      <li>Isi nominal <b>Rp1.000</b>, lalu kirim.</li>
+      <li>Setelah berhasil, klik tombol di bawah.</li>
+    </ol>
+    <button class="btn" id="paid" type="button">Saya sudah bayar</button>
+    <button class="btn ghost" id="payLater" type="button">Nanti saja</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const EXT = {'image/jpeg':'jpg','image/webp':'webp','image/png':'png'};
+const fmt = b => b < 1024*1024 ? (b/1024).toFixed(1)+' KB' : (b/1024/1024).toFixed(2)+' MB';
+
+/* ---------- Inti kompresi (jalan di Web Worker, atau di halaman jika worker tidak ada) ---------- */
+// mk(w,h) -> { ctx, blob(type, quality) }
+async function compressCore(file, o, mk) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); // perbaiki orientasi foto HP
+  const longest = Math.max(bmp.width, bmp.height);
+  let scale = o.maxDim ? Math.min(1, o.maxDim / longest) : 1;
+  if (!o.maxDim) scale = Math.min(1, 4096 / longest);
+  const png = o.type === 'image/png';
+  let last = null;
+  for (let i = 0; i < 14; i++) {
+    const w = Math.max(1, Math.round(bmp.width * scale));
+    const h = Math.max(1, Math.round(bmp.height * scale));
+    const c = mk(w, h);
+    if (!png) { c.ctx.fillStyle = '#fff'; c.ctx.fillRect(0, 0, w, h); }
+    c.ctx.drawImage(bmp, 0, 0, w, h);
+    if (png) {
+      const b = await c.blob('image/png');
+      last = { blob: b, w, h };
+      if (b.size <= o.maxBytes) break;
+    } else {
+      let lo = 0.3, hi = 0.92, ok = null;
+      for (let j = 0; j < 7; j++) {
+        const q = (lo + hi) / 2;
+        const b = await c.blob(o.type, q);
+        if (b.type !== o.type) { bmp.close && bmp.close(); return { unsupported: true }; }
+        if (b.size <= o.maxBytes) { ok = b; lo = q; } else hi = q;
+      }
+      if (ok) { last = { blob: ok, w, h }; break; }
+      last = { blob: await c.blob(o.type, 0.3), w, h };
+    }
+    scale *= 0.8;
+  }
+  bmp.close && bmp.close();
+  return last;
+}
+
+const mkDom = (w, h) => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  return { ctx: c.getContext('2d'), blob: (t, q) => new Promise(r => c.toBlob(r, t, q)) };
+};
+
+let worker = null;
+const pending = new Map();
+let seq = 0;
+try {
+  if (typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined') {
+    const code = 'const compressCore=' + compressCore.toString() + ';' +
+      'function mk(w,h){const c=new OffscreenCanvas(w,h);return{ctx:c.getContext("2d"),blob:(t,q)=>c.convertToBlob({type:t,quality:q})}}' +
+      'self.onmessage=async e=>{const d=e.data;try{self.postMessage({id:d.id,r:await compressCore(d.file,d.o,mk)})}catch(err){self.postMessage({id:d.id,err:String(err&&err.message||err)})}};';
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    worker = new Worker(url);
+    worker.onmessage = e => {
+      const p = pending.get(e.data.id); if (!p) return;
+      pending.delete(e.data.id);
+      e.data.err ? p.rej(new Error(e.data.err)) : p.res(e.data.r);
+    };
+    worker.onerror = () => { // worker gagal: pakai halaman utama
+      worker = null;
+      pending.forEach(p => p.rej(new Error('WORKER')));
+      pending.clear();
+    };
+  }
+} catch { worker = null; }
+
+async function runCompress(file, o) {
+  if (worker) {
+    try {
+      return await new Promise((res, rej) => {
+        const id = ++seq; pending.set(id, { res, rej });
+        worker.postMessage({ id, file, o });
+      });
+    } catch (e) { if (e.message !== 'WORKER') throw e; }
+  }
+  return compressCore(file, o, mkDom);
+}
+
+/* ---------- ZIP (tanpa pustaka, metode simpan) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(buf) { let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = CRC[(c ^ buf[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(entries) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  const d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  let offset = 0, cenSize = 0;
+  for (const e of entries) {
+    const nm = enc.encode(e.name), size = e.data.length, crc = crc32(e.data);
+    const l = new DataView(new ArrayBuffer(30));
+    l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint16(8, 0, true);
+    l.setUint16(10, time, true); l.setUint16(12, date, true); l.setUint32(14, crc, true);
+    l.setUint32(18, size, true); l.setUint32(22, size, true); l.setUint16(26, nm.length, true); l.setUint16(28, 0, true);
+    parts.push(l, nm, e.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(10, 0, true); c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true);
+    c.setUint32(20, size, true); c.setUint32(24, size, true); c.setUint16(28, nm.length, true);
+    c.setUint32(42, offset, true);
+    central.push(c, nm);
+    cenSize += 46 + nm.length;
+    offset += 30 + nm.length + size;
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, cenSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end], { type: 'application/zip' });
+}
+
+/* ---------- UI ---------- */
+const items = [];
+let busy = false;
+const drop = $('drop'), fileInput = $('file'), go = $('go');
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+drop.onclick = () => fileInput.click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
+fileInput.onchange = () => { addFiles(fileInput.files); fileInput.value = ''; };
+document.addEventListener('paste', e => {
+  const fs = [...(e.clipboardData?.files || [])];
+  if (fs.length) addFiles(fs);
+});
+const chips = document.querySelectorAll('.chip');
+const syncChips = () => chips.forEach(c => c.classList.toggle('active', c.dataset.kb === String(+$('target').value)));
+chips.forEach(c => c.onclick = () => { $('target').value = c.dataset.kb; syncChips(); });
+$('target').oninput = syncChips;
+syncChips();
+
+function addFiles(list) {
+  const imgs = [...list].filter(f => f.type.startsWith('image/'));
+  if (!imgs.length) return toast('Pilih file gambar.');
+  for (const file of imgs) {
+    const it = { id: ++seq, file, state: 'idle', srcUrl: URL.createObjectURL(file), el: buildEl() };
+    items.push(it);
+    $('list').appendChild(it.el);
+    it.el.querySelector('.th').src = it.srcUrl;
+    it.el.querySelector('.nm').textContent = file.name;
+    it.el.querySelector('.x').onclick = () => removeItem(it);
+    render(it);
+  }
+  refresh();
+}
+
+function buildEl() {
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.innerHTML = '<img class="th" alt=""><div class="info"><div class="nm"></div><div class="mt"></div></div><div class="acts"></div><button class="x" title="Hapus" aria-label="Hapus">✕</button>';
+  return d;
+}
+
+function removeItem(it) {
+  if (busy) return;
+  URL.revokeObjectURL(it.srcUrl); it.url && URL.revokeObjectURL(it.url);
+  it.el.remove(); items.splice(items.indexOf(it), 1);
+  refresh();
+}
+
+function mkBtn(text, cls, fn) {
+  const b = document.createElement('button'); b.className = 'ab ' + cls; b.textContent = text; b.onclick = fn; return b;
+}
+
+function render(it) {
+  const mt = it.el.querySelector('.mt'), acts = it.el.querySelector('.acts');
+  acts.innerHTML = '';
+  if (it.state === 'idle') mt.textContent = fmt(it.file.size) + ' • menunggu';
+  else if (it.state === 'busy') mt.textContent = fmt(it.file.size) + ' • memproses...';
+  else if (it.state === 'err') mt.innerHTML = '<span class="fail">Gagal: ' + it.err + '</span>';
+  else {
+    const saved = Math.max(0, Math.round((1 - it.blob.size / it.file.size) * 100));
+    mt.innerHTML = fmt(it.file.size) + ' → <b>' + fmt(it.blob.size) + '</b> • ' + it.w + '×' + it.h + ' • ' +
+      (it.ok ? '<span class="good">' + (it.kept ? 'sudah di bawah target' : 'hemat ' + saved + '%') + '</span>' : '<span class="bad">belum mencapai target</span>');
+    const a = document.createElement('a');
+    a.className = 'ab main'; a.textContent = '⬇ Download'; a.href = it.url; a.download = it.outName;
+    acts.append(a,
+      mkBtn('Bandingkan', '', () => openCompare(it)),
+      mkBtn('Salin', '', () => copyImg(it)));
+    if (navigator.canShare && navigator.canShare({ files: [new File([it.blob], it.outName, { type: it.blob.type })] }))
+      acts.append(mkBtn('Bagikan', '', () => shareImg(it)));
+  }
+}
+
+function refresh() {
+  const done = items.filter(i => i.state === 'done');
+  go.disabled = busy;
+  if (!busy) go.textContent = items.length ? 'Kompres' : 'Pilih foto dulu';
+  $('bulk').style.display = items.length ? 'flex' : 'none';
+  $('zip').style.display = done.length > 1 ? '' : 'none';
+  if (done.length) {
+    const a = done.reduce((s, i) => s + i.file.size, 0), b = done.reduce((s, i) => s + i.blob.size, 0);
+    $('sum').textContent = done.length + ' foto: ' + fmt(a) + ' → ' + fmt(b);
+  } else $('sum').textContent = items.length + ' foto siap dikompres';
+}
+
+/* ---------- Kuota gratis & premium ----------
+   Catatan: disimpan di browser (localStorage), jadi bisa diakali dengan menghapus data browser.
+   Pembayaran tidak diverifikasi otomatis; tombol "Saya sudah bayar" berbasis kejujuran. */
+const PREMIUM_ENABLED = false;           // ubah ke true untuk mengaktifkan batas gratis + pembayaran
+const FREE_LIMIT = 3;                    // jumlah kompres gratis
+const PREMIUM_MS = 24 * 60 * 60 * 1000;  // lama premium setelah bayar (24 jam)
+const store = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : +v; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, String(v)); } catch {} }
+};
+const usesLeft = () => Math.max(0, FREE_LIMIT - store.get('kfn_uses', 0));
+const premiumUntil = () => store.get('kfn_premium_until', 0);
+const isPremium = () => premiumUntil() > Date.now();
+function openPay() {
+  const img = $('pay').querySelector('img');
+  if (!img.getAttribute('src')) img.src = img.dataset.src; // QR baru dimuat saat dibutuhkan
+  $('pay').showModal();
+}
+function renderQuota() {
+  const el = $('quota');
+  if (!PREMIUM_ENABLED) { el.hidden = true; return; }
+  if (isPremium()) {
+    const t = new Date(premiumUntil()).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    el.innerHTML = '<b>Premium aktif</b> sampai ' + t;
+    el.className = 'quota pro';
+  } else {
+    const n = usesLeft();
+    el.innerHTML = n ? 'Sisa gratis: <b>' + n + '</b> dari ' + FREE_LIMIT + ' kali' : 'Gratis sudah habis. <button type="button" id="openPay">Buka premium Rp1.000</button>';
+    el.className = 'quota' + (n ? '' : ' empty');
+    const b = $('openPay'); if (b) b.onclick = openPay;
+  }
+}
+$('paid').onclick = () => {
+  store.set('kfn_premium_until', Date.now() + PREMIUM_MS);
+  $('pay').close(); renderQuota(); toast('Terima kasih! Premium aktif 24 jam.');
+};
+$('payLater').onclick = () => $('pay').close();
+$('pay').onclick = e => { if (e.target === $('pay')) $('pay').close(); };
+
+go.onclick = async () => {
+  if (busy) return;
+  if (!items.length) return fileInput.click();
+  if (PREMIUM_ENABLED && !isPremium() && usesLeft() === 0) { renderQuota(); return openPay(); }
+  busy = true; go.disabled = true;
+  const kb = +$('target').value || 200;
+  const maxBytes = Math.max(1, kb * 1024 - 1024);
+  const base = { maxBytes, type: $('fmt').value, maxDim: +$('dim').value };
+  let n = 0;
+  for (const it of items) {
+    go.textContent = 'Memproses ' + (++n) + '/' + items.length + '...';
+    it.state = 'busy'; render(it);
+    try {
+      let o = { ...base }, r = await runCompress(it.file, o);
+      if (r.unsupported) { o.type = 'image/jpeg'; r = await runCompress(it.file, o); toast('WebP tidak didukung browser ini, dipakai JPEG.'); }
+      let blob = r.blob, type = o.type, kept = false;
+      if (blob.size >= it.file.size && it.file.size <= maxBytes && EXT[it.file.type]) { blob = it.file; type = it.file.type; kept = true; }
+      it.url && URL.revokeObjectURL(it.url);
+      it.blob = blob; it.url = URL.createObjectURL(blob); it.kept = kept;
+      it.w = r.w; it.h = r.h; it.ok = blob.size <= maxBytes + 1024;
+      it.outName = it.file.name.replace(/\.[^.]+$/, '') + '-compressed.' + (EXT[type] || 'jpg');
+      it.state = 'done';
+    } catch (e) { it.state = 'err'; it.err = 'format tidak didukung'; }
+    render(it);
+  }
+  if (PREMIUM_ENABLED && !isPremium() && items.some(i => i.state === 'done')) store.set('kfn_uses', store.get('kfn_uses', 0) + 1);
+  busy = false; go.textContent = 'Kompres'; refresh(); renderQuota();
+};
+
+$('clear').onclick = () => { if (!busy) [...items].forEach(removeItem); };
+
+$('zip').onclick = async () => {
+  const done = items.filter(i => i.state === 'done');
+  const used = new Set(), entries = [];
+  for (const it of done) {
+    let name = it.outName, k = 1;
+    while (used.has(name)) name = it.outName.replace(/(\.[^.]+)$/, '-' + (++k) + '$1');
+    used.add(name);
+    entries.push({ name, data: new Uint8Array(await it.blob.arrayBuffer()) });
+  }
+  const url = URL.createObjectURL(makeZip(entries));
+  const a = document.createElement('a'); a.href = url; a.download = 'foto-terkompres.zip'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+
+/* ---------- Bandingkan ---------- */
+function openCompare(it) {
+  $('cmpTitle').textContent = it.file.name;
+  $('cmpBefore').src = it.srcUrl; $('cmpAfter').src = it.url;
+  $('cmpRange').value = 50; setCmp(50);
+  $('cmp').showModal();
+}
+function setCmp(v) { $('cmpTop').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; $('cmpBar').style.left = v + '%'; }
+$('cmpRange').oninput = e => setCmp(+e.target.value);
+$('cmpClose').onclick = () => $('cmp').close();
+$('cmp').onclick = e => { if (e.target === $('cmp')) $('cmp').close(); };
+
+/* ---------- Salin & bagikan ---------- */
+async function copyImg(it) {
+  try {
+    const bmp = await createImageBitmap(it.blob);
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+    c.getContext('2d').drawImage(bmp, 0, 0);
+    const png = await new Promise(r => c.toBlob(r, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    toast('Foto disalin ke clipboard');
+  } catch { toast('Browser ini tidak mengizinkan menyalin foto'); }
+}
+async function shareImg(it) {
+  try { await navigator.share({ files: [new File([it.blob], it.outName, { type: it.blob.type })] }); } catch {}
+}
+
+/* ---------- PWA ---------- */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+let deferred = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('install').style.display = 'block'; });
+$('install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('install').style.display = 'none'; };
+
+refresh();
+renderQuota();
+</script>
+</body>
+</html>
