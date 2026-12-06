@@ -1,5 +1,5 @@
 // Service worker: network-first, cache sebagai cadangan saat offline.
-const CACHE = 'kompres-foto-nada-v3';
+const CACHE = 'kompres-foto-nada-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

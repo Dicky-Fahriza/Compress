@@ -218,7 +218,8 @@
     <div><b>Klik</b>, seret, atau tempel (Ctrl+V) foto di sini</div>
     <small>Bisa banyak foto sekaligus</small>
   </div>
-  <input type="file" id="file" accept="image/*,.jfif,.pjpeg,.pjp,.heic,.heif" multiple hidden>
+  <!-- .heic tidak dicantumkan: tanpa itu iPhone otomatis mengubah foto HEIC jadi JPEG saat dipilih -->
+  <input type="file" id="file" accept="image/*,.jfif,.pjpeg,.pjp" multiple hidden>
 
   <div class="opts">
     <div class="opt">
@@ -342,8 +343,9 @@ const fmt = b => b < 1024*1024 ? (b/1024).toFixed(1)+' KB' : (b/1024/1024).toFix
 
 /* ---------- Inti kompresi (jalan di Web Worker, atau di halaman jika worker tidak ada) ---------- */
 // mk(w,h) -> { ctx, blob(type, quality) }
-async function compressCore(file, o, mk) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); // perbaiki orientasi foto HP
+// dec(file) -> sumber gambar yang bisa digambar ke canvas ({width,height}, close opsional)
+async function compressCore(file, o, mk, dec) {
+  const bmp = await dec(file);
   const longest = Math.max(bmp.width, bmp.height);
   let scale = o.maxDim ? Math.min(1, o.maxDim / longest) : 1;
   if (!o.maxDim) scale = Math.min(1, 4096 / longest);
@@ -354,7 +356,7 @@ async function compressCore(file, o, mk) {
     const h = Math.max(1, Math.round(bmp.height * scale));
     const c = mk(w, h);
     if (!png) { c.ctx.fillStyle = '#fff'; c.ctx.fillRect(0, 0, w, h); }
-    c.ctx.drawImage(bmp, 0, 0, w, h);
+    c.ctx.drawImage(bmp.img || bmp, 0, 0, w, h);
     if (png) {
       const b = await c.blob('image/png');
       last = { blob: b, w, h };
@@ -376,19 +378,44 @@ async function compressCore(file, o, mk) {
   return last;
 }
 
+// Satu canvas dipakai ulang. iPhone membatasi total memori canvas, dan membuat canvas baru
+// berkali-kali untuk foto 12 MP bisa membuat toBlob gagal.
+const domCanvas = document.createElement('canvas');
 const mkDom = (w, h) => {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  return { ctx: c.getContext('2d'), blob: (t, q) => new Promise(r => c.toBlob(r, t, q)) };
+  const c = domCanvas; c.width = w; c.height = h;
+  return {
+    ctx: c.getContext('2d'),
+    blob: (t, q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('MEMORY')), t, q))
+  };
 };
+const releaseDom = () => { domCanvas.width = 0; domCanvas.height = 0; };
+
+// Decode di halaman utama dengan beberapa cadangan untuk Safari lama.
+async function decDom(file) {
+  try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch {}
+  try { return await createImageBitmap(file); } catch {}
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); }
+  catch { URL.revokeObjectURL(url); throw new Error('DECODE'); }
+  return { img, width: img.naturalWidth, height: img.naturalHeight, close: () => URL.revokeObjectURL(url) };
+}
+
+// Safari dan semua browser di iPhone (WebKit): jangan pakai worker + OffscreenCanvas.
+const UA = navigator.userAgent;
+const IS_WEBKIT = /AppleWebKit/.test(UA) && !/Chrome\/|Chromium|Edg\//.test(UA);
+const IS_IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 let worker = null;
 const pending = new Map();
 let seq = 0;
 try {
-  if (typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined') {
+  if (!IS_WEBKIT && typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined') {
     const code = 'const compressCore=' + compressCore.toString() + ';' +
       'function mk(w,h){const c=new OffscreenCanvas(w,h);return{ctx:c.getContext("2d"),blob:(t,q)=>c.convertToBlob({type:t,quality:q})}}' +
-      'self.onmessage=async e=>{const d=e.data;try{self.postMessage({id:d.id,r:await compressCore(d.file,d.o,mk)})}catch(err){self.postMessage({id:d.id,err:String(err&&err.message||err)})}};';
+      'async function dec(f){try{return await createImageBitmap(f,{imageOrientation:"from-image"})}catch(e){return await createImageBitmap(f)}}' +
+      'self.onmessage=async e=>{const d=e.data;try{self.postMessage({id:d.id,r:await compressCore(d.file,d.o,mk,dec)})}catch(err){self.postMessage({id:d.id,err:String(err&&err.message||err)})}};';
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     worker = new Worker(url);
     worker.onmessage = e => {
@@ -413,7 +440,8 @@ async function runCompress(file, o) {
       });
     } catch (e) { if (e.message !== 'WORKER') throw e; }
   }
-  return compressCore(file, o, mkDom);
+  try { return await compressCore(file, o, mkDom, decDom); }
+  finally { releaseDom(); }
 }
 
 /* ---------- ZIP (tanpa pustaka, metode simpan) ---------- */
@@ -523,8 +551,11 @@ function render(it) {
     acts.append(a,
       mkBtn('Bandingkan', '', () => openCompare(it)),
       mkBtn('Salin', '', () => copyImg(it)));
-    if (navigator.canShare && navigator.canShare({ files: [new File([it.blob], it.outName, { type: it.blob.type })] }))
-      acts.append(mkBtn('Bagikan', '', () => shareImg(it)));
+    if (navigator.canShare && navigator.canShare({ files: [new File([it.blob], it.outName, { type: it.blob.type })] })) {
+      // Di iPhone, tombol Download menyimpan ke app Files. Lewat Share bisa pilih "Simpan Gambar" ke Foto.
+      if (IS_IOS) { const s = mkBtn('Simpan ke Foto', 'main', () => shareImg(it)); acts.prepend(s); }
+      else acts.append(mkBtn('Bagikan', '', () => shareImg(it)));
+    }
   }
 }
 
@@ -605,7 +636,9 @@ go.onclick = async () => {
       it.state = 'err';
       it.err = /\.(heic|heif)$/i.test(it.file.name) || /hei[cf]/i.test(it.file.type)
         ? 'HEIC belum didukung browser ini. Ubah dulu ke JPG, atau buka lewat Safari'
-        : 'format tidak didukung';
+        : e && e.message === 'MEMORY'
+          ? 'memori tidak cukup. Pilih Resolusi maksimal 1920 px lalu coba lagi'
+          : 'format tidak didukung';
     }
     render(it);
   }
