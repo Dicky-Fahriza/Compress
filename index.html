@@ -28,7 +28,7 @@
 {"@type":"Question","name":"Bagaimana cara kompres foto jadi di bawah 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Pilih atau seret foto, atur ukuran maksimal ke 200 KB, lalu klik Kompres. Aplikasi mencari kualitas tertinggi yang masih muat di bawah batas itu."}},
 {"@type":"Question","name":"Apakah foto saya diunggah ke server?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Semua proses berjalan di browser perangkatmu, jadi fotomu tidak dikirim ke mana pun."}},
 {"@type":"Question","name":"Bisa kompres banyak foto sekaligus?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Pilih beberapa foto sekaligus, lalu unduh semua hasilnya dalam satu file ZIP."}},
-{"@type":"Question","name":"Format apa yang didukung?","acceptedAnswer":{"@type":"Answer","text":"Input berupa foto yang bisa dibuka browser, misalnya JPG, PNG, dan WebP. Hasil bisa disimpan sebagai JPEG, WebP, atau PNG."}}
+{"@type":"Question","name":"Format apa yang didukung?","acceptedAnswer":{"@type":"Answer","text":"JPG, JPEG, JFIF, PNG, WebP, dan GIF. Hasil bisa disimpan sebagai JPEG, WebP, atau PNG."}}
 ]}
 </script>
 
@@ -218,7 +218,7 @@
     <div><b>Klik</b>, seret, atau tempel (Ctrl+V) foto di sini</div>
     <small>Bisa banyak foto sekaligus</small>
   </div>
-  <input type="file" id="file" accept="image/*" multiple hidden>
+  <input type="file" id="file" accept="image/*,.jfif,.pjpeg,.pjp,.heic,.heif" multiple hidden>
 
   <div class="opts">
     <div class="opt">
@@ -296,7 +296,7 @@
   </details>
   <details>
     <summary>Format apa yang didukung?</summary>
-    <p>Input berupa foto yang bisa dibuka browser, misalnya JPG, PNG, dan WebP. Hasil bisa disimpan sebagai JPEG, WebP, atau PNG. Foto HEIC dari iPhone belum didukung di semua browser.</p>
+    <p>JPG, JPEG, JFIF, PNG, WebP, dan GIF. Hasil bisa disimpan sebagai JPEG, WebP, atau PNG. Foto HEIC dari iPhone bisa dipakai lewat Safari. Di browser lain, ubah dulu ke JPG.</p>
   </details>
   <details>
     <summary>Untuk pendaftaran online yang membatasi ukuran file, bagaimana?</summary>
@@ -474,7 +474,9 @@ $('target').oninput = syncChips;
 syncChips();
 
 function addFiles(list) {
-  const imgs = [...list].filter(f => f.type.startsWith('image/'));
+  // Sebagian sistem tidak memberi tipe untuk .jfif/.heic, jadi cek juga ekstensinya.
+  const IMG_EXT = /\.(jfif|pjpeg|pjp|jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
+  const imgs = [...list].filter(f => f.type.startsWith('image/') || IMG_EXT.test(f.name));
   if (!imgs.length) return toast('Pilih file gambar.');
   for (const file of imgs) {
     const it = { id: ++seq, file, state: 'idle', srcUrl: URL.createObjectURL(file), el: buildEl() };
@@ -599,7 +601,12 @@ go.onclick = async () => {
       it.w = r.w; it.h = r.h; it.ok = blob.size <= maxBytes + 1024;
       it.outName = it.file.name.replace(/\.[^.]+$/, '') + '-compressed.' + (EXT[type] || 'jpg');
       it.state = 'done';
-    } catch (e) { it.state = 'err'; it.err = 'format tidak didukung'; }
+    } catch (e) {
+      it.state = 'err';
+      it.err = /\.(heic|heif)$/i.test(it.file.name) || /hei[cf]/i.test(it.file.type)
+        ? 'HEIC belum didukung browser ini. Ubah dulu ke JPG, atau buka lewat Safari'
+        : 'format tidak didukung';
+    }
     render(it);
   }
   if (PREMIUM_ENABLED && !isPremium() && items.some(i => i.state === 'done')) store.set('kfn_uses', store.get('kfn_uses', 0) + 1);
